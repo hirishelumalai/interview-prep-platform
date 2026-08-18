@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Session results{% endblock %}
+{% block content %}
+
+{% set pct = ((interview_session.total_score / interview_session.max_score) * 100) | round(0, 'floor') | int %}
+{% set circumference = 314.2 %}
+{% set offset = circumference - (circumference * pct / 100) %}
+
+<section class="results-hero">
+    <svg class="score-ring score-ring-large" width="140" height="140" viewBox="0 0 140 140">
+        <circle class="score-ring-track" cx="70" cy="70" r="63" />
+        <circle class="score-ring-fill" cx="70" cy="70" r="63"
+                stroke-dasharray="{{ circumference }}"
+                stroke-dashoffset="{{ offset }}" />
+        <text x="70" y="78" text-anchor="middle" class="score-ring-label score-ring-label-large">{{ pct }}%</text>
+    </svg>
+    <div>
+        <p class="eyebrow">{{ interview_session.category }} · session complete</p>
+        <h1 class="results-title">{{ interview_session.total_score }} / {{ interview_session.max_score }} points</h1>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to dashboard</a>
+    </div>
+</section>
+
+<section class="breakdown-section">
+    <h2 class="section-title">Question breakdown</h2>
+    {% for a in answers %}
+    <div class="answer-card">
+        <div class="answer-card-head">
+            <p class="answer-q">{{ loop.index }}. {{ a.question_text }}</p>
+            <span class="answer-score">{{ a.score }}/10</span>
+        </div>
+        <div class="score-bar-track">
+            <div class="score-bar-fill" style="width: {{ (a.score / 10 * 100) | int }}%"></div>
+        </div>
+        <p class="answer-feedback">{{ a.feedback }}</p>
+        <details class="answer-detail">
+            <summary>Show your answer</summary>
+            <p class="answer-text-quote">{{ a.user_answer }}</p>
+        </details>
+    </div>
+    {% endfor %}
+</section>
+
+{% endblock %}

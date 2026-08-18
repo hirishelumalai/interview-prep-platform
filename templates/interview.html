@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Question {{ current_number }} of {{ total_questions }}{% endblock %}
+{% block content %}
+
+<section class="interview-shell">
+    <div class="interview-meta">
+        <p class="eyebrow">{{ question.category }} · {{ question.difficulty }}</p>
+        <div class="progress-track">
+            {% for i in range(total_questions) %}
+            <span class="progress-dot {{ 'is-done' if i < current_number - 1 else ('is-current' if i == current_number - 1 else '') }}"></span>
+            {% endfor %}
+        </div>
+        <div class="timer" id="timer">02:00</div>
+    </div>
+
+    <h1 class="question-text">{{ question.question_text }}</h1>
+
+    <form method="POST" id="answer-form" class="answer-form">
+        <textarea name="answer" id="answer" class="answer-box" rows="8"
+                  placeholder="Type your answer as you would say it out loud…" required></textarea>
+        <div class="answer-footer">
+            <span class="answer-hint">Question {{ current_number }} of {{ total_questions }}</span>
+            <button type="submit" class="btn btn-primary">Submit answer →</button>
+        </div>
+    </form>
+</section>
+
+<script>
+    // Simple countdown timer — auto-submits the (possibly blank) answer when time runs out,
+    // simulating the pressure of a real timed interview response.
+    let secondsLeft = 120;
+    const timerEl = document.getElementById('timer');
+    const form = document.getElementById('answer-form');
+
+    const interval = setInterval(() => {
+        secondsLeft -= 1;
+        const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+        const s = String(secondsLeft % 60).padStart(2, '0');
+        timerEl.textContent = `${m}:${s}`;
+
+        if (secondsLeft <= 20) {
+            timerEl.classList.add('timer-urgent');
+        }
+        if (secondsLeft <= 0) {
+            clearInterval(interval);
+            form.submit();
+        }
+    }, 1000);
+</script>
+{% endblock %}

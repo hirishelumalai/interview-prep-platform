@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<div class="auth-shell">
+    <div class="auth-card">
+        <p class="eyebrow">Mockboard</p>
+        <h1 class="auth-title">Practice out loud,<br>before it counts.</h1>
+        <form method="POST" class="auth-form">
+            <label class="field-label" for="username">Username</label>
+            <input class="field-input" type="text" id="username" name="username" required autofocus>
+
+            <label class="field-label" for="password">Password</label>
+            <input class="field-input" type="password" id="password" name="password" required>
+
+            <button type="submit" class="btn btn-primary btn-block">Log in</button>
+        </form>
+        <p class="auth-switch">New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Create account{% endblock %}
+{% block content %}
+<div class="auth-shell">
+    <div class="auth-card">
+        <p class="eyebrow">Mockboard</p>
+        <h1 class="auth-title">Set up your<br>practice room.</h1>
+        <form method="POST" class="auth-form">
+            <label class="field-label" for="username">Username</label>
+            <input class="field-input" type="text" id="username" name="username" required autofocus>
+
+            <label class="field-label" for="password">Password</label>
+            <input class="field-input" type="password" id="password" name="password" required minlength="6">
+
+            <label class="field-label" for="confirm">Confirm password</label>
+            <input class="field-input" type="password" id="confirm" name="confirm" required minlength="6">
+
+            <button type="submit" class="btn btn-primary btn-block">Create account</button>
+        </form>
+        <p class="auth-switch">Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+    </div>
+</div>
+{% endblock %}

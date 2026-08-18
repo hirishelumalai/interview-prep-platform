@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+
+<section class="hero-panel">
+    <p class="eyebrow">Practice room</p>
+    <h1 class="hero-title">Pick a track, take four questions,<br>see exactly what to fix.</h1>
+    <p class="hero-sub">Each session scores your answers against the concepts a strong response should cover — instantly, no waiting on a human reviewer.</p>
+</section>
+
+<section class="track-grid">
+    {% for category in categories %}
+    <a href="{{ url_for('start_interview', slug=slugify(category)) }}" class="track-card">
+        <span class="track-index">{{ loop.index }}</span>
+        <h2 class="track-name">{{ category }}</h2>
+        <span class="track-cta">Start session →</span>
+    </a>
+    {% endfor %}
+</section>
+
+{% if category_stats %}
+<section class="stats-section">
+    <h2 class="section-title">Your standing by track</h2>
+    <div class="stats-grid">
+        {% for stat in category_stats %}
+        {% set pct = stat.avg_pct | round(0, 'floor') | int %}
+        {% set circumference = 251.2 %}
+        {% set offset = circumference - (circumference * pct / 100) %}
+        <div class="stat-card">
+            <svg class="score-ring" width="88" height="88" viewBox="0 0 88 88">
+                <circle class="score-ring-track" cx="44" cy="44" r="40" />
+                <circle class="score-ring-fill" cx="44" cy="44" r="40"
+                        stroke-dasharray="{{ circumference }}"
+                        stroke-dashoffset="{{ offset }}" />
+                <text x="44" y="50" text-anchor="middle" class="score-ring-label">{{ pct }}%</text>
+            </svg>
+            <div>
+                <p class="stat-category">{{ stat.category }}</p>
+                <p class="stat-meta">{{ stat.attempts }} session{{ 's' if stat.attempts != 1 else '' }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% if past_sessions %}
+<section class="history-section">
+    <h2 class="section-title">Recent sessions</h2>
+    <table class="history-table">
+        <thead>
+            <tr><th>Track</th><th>Score</th><th>Date</th><th></th></tr>
+        </thead>
+        <tbody>
+            {% for s in past_sessions %}
+            <tr>
+                <td>{{ s.category }}</td>
+                <td class="mono-cell">{{ s.total_score }} / {{ s.max_score }}</td>
+                <td class="muted-cell">{{ s.completed_at[:10] }}</td>
+                <td><a href="{{ url_for('interview_results', session_id=s.id) }}" class="table-link">View →</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endif %}
+
+{% endblock %}
